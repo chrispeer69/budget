@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadside Towing — Ch.11 Subchapter V Budget</title>
+<style>
+:root{
+  --ink:#122A3F; --ink-soft:#3D5468; --paper:#FAFAF7; --card:#fff;
+  --line:#DDE3E8; --brass:#9A7B2D; --green:#1F6B45; --red:#9E3B2F; --amber:#8A6D1E;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:var(--ink);color:#F3EFE6;padding:20px 24px}
+.wrap{max-width:1100px;margin:0 auto}
+header .flex{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.eyebrow{font-size:11px;letter-spacing:.18em;opacity:.75}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:25px;margin:4px 0 0;font-weight:700}
+h1 span{color:var(--brass)}
+.sub{font-size:13px;opacity:.85}
+.savebar{text-align:right;font-size:12px;opacity:.9}
+main{max-width:1100px;margin:0 auto;padding:22px 24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.lbl{color:var(--ink-soft);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.big{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.controls{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end;margin-bottom:20px}
+.hint{font-size:12px;color:var(--ink-soft);max-width:330px}
+button{cursor:pointer;font-family:inherit}
+.termbtn{padding:5px 12px;border:1px solid var(--line);background:#fff;border-radius:6px;font-size:13px;color:var(--ink)}
+.termbtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{padding:7px 16px;border:1px solid var(--line);border-radius:8px 8px 0 0;background:transparent;font-size:14px;color:var(--ink)}
+.tab.on{background:var(--card);font-weight:700;border-bottom:2px solid var(--brass)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:820px}
+th{color:var(--ink-soft);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:8px;text-align:right}
+th:first-child{text-align:left;padding-left:16px}
+thead tr{border-bottom:2px solid var(--ink)}
+td{padding:7px 8px;font-size:13.5px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+td:first-child{text-align:left;padding-left:16px}
+tr.rev{background:#F2F5F2;font-weight:600}
+tr.auto{background:#F7F4EC}
+tr.tot td{border-top:2px solid var(--ink);font-weight:700;border-bottom:none}
+input[type=text].name{width:100%;border:none;background:transparent;font:inherit;color:var(--ink);padding:2px}
+input.num{width:92px;text-align:right;border:1px solid var(--line);border-radius:5px;padding:3px 5px;font:inherit;font-variant-numeric:tabular-nums;background:#fff}
+input.num.sm{width:76px}
+.mode{border:1px solid var(--line);background:#fff;border-radius:5px;font-size:11px;color:var(--ink-soft);padding:2px 8px}
+.del{color:var(--red);background:none;border:none;font-size:15px}
+.pos{color:var(--green)} .neg{color:var(--red)} .amb{color:var(--amber)}
+.small{font-size:11.5px;color:var(--ink-soft);font-weight:400}
+.addbtn{margin:12px 16px;background:var(--ink);color:#fff;border:none;border-radius:6px;padding:7px 14px;font-size:13px}
+.hbtn{background:transparent;border:1px solid rgba(243,239,230,.4);color:#F3EFE6;border-radius:6px;padding:4px 10px;font-size:12px;margin-left:6px}
+.iobox{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-top:20px}
+.iobox textarea{width:100%;height:110px;font:12px/1.4 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:6px;padding:8px;margin-top:8px}
+.iobtn{background:var(--ink);color:#fff;border:none;border-radius:6px;padding:7px 14px;font-size:13px;margin-right:8px}
+.iobtn.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.footnote{margin-top:20px;font-size:11.5px;color:var(--ink-soft)}
+.flash{color:var(--green);font-size:12px;margin-left:8px}
+tr.off{opacity:.55}
+@media (max-width:700px){h1{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap flex">
+  <div>
+    <div class="eyebrow">U.S. BANKRUPTCY COURT · SOUTHERN DISTRICT OF OHIO · CHAPTER 11, SUBCHAPTER V</div>
+    <h1>Roadside Towing, Inc. — Operating Budget <span>(Working Draft)</span></h1>
+    <div class="sub" id="subline"></div>
+  </div>
+  <div class="savebar">
+    <div id="savestate">—</div>
+    <button class="hbtn" onclick="doReset()">Reset to starting numbers</button>
+  </div>
+</div></header>
+
+<main>
+  <div class="cards" id="cards"></div>
+
+  <div class="controls">
+    <div>
+      <div class="lbl">Plan term (court decides)</div>
+      <div style="display:flex;gap:6px;margin-top:5px">
+        <button class="termbtn" data-t="36" onclick="setTerm(36)">36 mo</button>
+        <button class="termbtn" data-t="48" onclick="setTerm(48)">48 mo</button>
+        <button class="termbtn" data-t="60" onclick="setTerm(60)">60 mo</button>
+      </div>
+    </div>
+    <div>
+      <div class="lbl">Cram-down rate %</div>
+      <input class="num sm" id="rate" onchange="S.rate=f(this.value);render()">
+    </div>
+    <div>
+      <div class="lbl">Revenue — Original</div>
+      <input class="num" id="revO" onchange="S.revenueOrig=f(this.value);render()">
+    </div>
+    <div>
+      <div class="lbl">Revenue — Estimated</div>
+      <input class="num" id="revE" onchange="S.revenueEst=f(this.value);render()">
+    </div>
+    <div class="hint">Capacity: 8 trucks × $10,000–$12,500 = <b>$80k–$100k/mo</b>. Percent lines recalc off each revenue figure.</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab" id="tabB" onclick="TAB='budget';render()">Budget</button>
+    <button class="tab" id="tabF" onclick="TAB='fleet';render()">Fleet &amp; cram-down</button>
+  </div>
+
+  <div class="panel" id="panel"></div>
+
+  <div class="iobox">
+    <div class="lbl">Save code — copy this after editing and paste it to Claude (or back into this box later) to keep your edits</div>
+    <div style="margin-top:10px">
+      <button class="iobtn" onclick="exportCode()">Copy save code</button>
+      <button class="iobtn alt" onclick="importCode()">Load save code from box</button>
+      <span class="flash" id="ioflash"></span>
+    </div>
+    <textarea id="iotext" placeholder="Save code appears here on Copy. To restore: paste a save code here and click Load."></textarea>
+  </div>
+
+  <div class="footnote">Working tool for planning with your bankruptcy attorney — not legal or financial advice. Cram-down values, rate, and term are placeholders until confirmed by counsel and the court. Edits auto-save in this browser; the save code is the portable backup.</div>
+</main>
+
+<script>
+const KEY='roadside_ch11_budget_v3';
+const seedItems=[
+ {id:'ins',name:'Insurance — Amerisure (via Kapnick)',mode:'usd',orig:8050,est:8050},
+ {id:'pay',name:'Payroll (drivers/staff)',mode:'pct',orig:33,est:33},
+ {id:'fuel',name:'Fuel',mode:'pct',orig:19,est:13.5},
+ {id:'mx',name:'Maintenance',mode:'pct',orig:6.5,est:6.5},
+ {id:'cell',name:'Cell phones',mode:'usd',orig:1100,est:1100},
+ {id:'util',name:'Utilities',mode:'usd',orig:500,est:500},
+ {id:'lot',name:'Lot storage',mode:'usd',orig:1000,est:1000},
+ {id:'exec',name:'Executive pay — Chris Peer',mode:'usd',orig:10000,est:15000},
+ {id:'admin',name:'Admin management pay — Lisa Peer',mode:'usd',orig:5000,est:5000}
+];
+const seedTrucks=[
+ {id:'t211',unit:'211',desc:'2020 Ford F550 Flatbed',lender:'Ford Credit',payoff:18552,mv:12500,pmt:1224,status:'PD',running:true,repair:4000,include:true},
+ {id:'t212',unit:'212',desc:'2020 Ford F350 Wheel Lift',lender:'Ally Auto',payoff:25083,mv:15000,pmt:847,status:'PD',running:false,repair:4000,include:true},
+ {id:'t213',unit:'213',desc:'2022 Ford F550 Flatbed',lender:'Ally Auto',payoff:52470,mv:25000,pmt:1444,status:'PD',running:false,repair:18000,include:true},
+ {id:'t216',unit:'216',desc:'2017 Ford F350 Wheel Lift',lender:'Ford Credit',payoff:30378,mv:12500,pmt:1060,status:'CHARGED OFF',running:false,repair:4000,include:false},
+ {id:'t215',unit:'215',desc:'2017 Ford F350 Wheel Lift',lender:'Ford Credit',payoff:31790,mv:12500,pmt:1109,status:'CHARGED OFF',running:false,repair:7000,include:false},
+ {id:'t219',unit:'219',desc:'2022 Ford F550 Wheel Lift',lender:'Toyota Commercial',payoff:70386,mv:55000,pmt:1950,status:'PD',running:true,repair:5000,include:true},
+ {id:'t220',unit:'220',desc:'2022 Ford F550 Wheel Lift',lender:'Toyota Commercial',payoff:68645,mv:50000,pmt:1950,status:'PD',running:false,repair:7500,include:true},
+ {id:'t218',unit:'218',desc:'Ford F350 Wheel Lift',lender:'Magnus',payoff:43786,mv:25000,pmt:1654,status:'PD',running:false,repair:14000,include:true},
+ {id:'t221',unit:'213B*',desc:'2021 Ford F450 Wheel Lift',lender:'Santander Commercial',payoff:35335,mv:25000,pmt:1379,status:'PD',running:true,repair:3000,include:true},
+ {id:'t214',unit:'214',desc:'2021 Ford F450 Wheel Lift',lender:'Santander Commercial',payoff:34270,mv:17500,pmt:1339,status:'PD',running:false,repair:6000,include:true},
+ {id:'t222',unit:'222',desc:'2018 GMC 3500 Wheel Lift',lender:'Santander Commercial',payoff:30476,mv:15000,pmt:1333,status:'PD',running:true,repair:5000,include:true},
+ {id:'t217',unit:'217',desc:'2022 Ford F550 Flatbed',lender:'Madison Capital',payoff:35529,mv:10000,pmt:1411,status:'Current',running:false,repair:30000,include:true},
+ {id:'t224',unit:'224',desc:'2023 Ford F550 Flatbed',lender:'USAA (personal — pending personal BK)',payoff:84259,mv:60000,pmt:1450,status:'PD',running:false,repair:14000,include:false},
+ {id:'tcar',unit:'EXEC',desc:'Executive car',lender:'—',payoff:0,mv:0,pmt:852,status:'PD',running:true,repair:0,include:true,fixed:true}
+];
+const defaults=()=>({v:2,revenueOrig:105000,revenueEst:105000,term:60,rate:9,
+  items:seedItems.map(x=>({...x})),trucks:seedTrucks.map(x=>({...x}))});
+
+let S=defaults(), TAB='budget';
+const migrate=s=>{if(!s.trucks.some(t=>t.id==='tcar'))s.trucks.push({id:'tcar',unit:'EXEC',desc:'Executive car',lender:'—',payoff:0,mv:0,pmt:852,status:'PD',running:true,repair:0,include:true,fixed:true});return s};
+try{const r=localStorage.getItem(KEY); if(r) S=migrate({...defaults(),...JSON.parse(r)});}catch(e){}
+
+const f=v=>{const n=parseFloat(String(v).replace(/[$,%\s,]/g,''));return isNaN(n)?0:n};
+const fmt=v=>(v<0?'(':'')+'$'+Math.abs(Math.round(v)).toLocaleString()+(v<0?')':'');
+const pmt=(p,r,n)=>{if(!p||!n)return 0;const m=r/1200;return m===0?p/n:p*m/(1-Math.pow(1+m,-n))};
+const val=(it,sc)=>{const v=sc==='o'?it.orig:it.est;const rev=sc==='o'?S.revenueOrig:S.revenueEst;
+  return it.mode==='pct'?v/100*rev:v};
+const delta=v=>v===0?'<span class="small">—</span>':
+  `<span class="${v<0?'pos':'neg'}">${v>0?'+':'−'}$${Math.abs(Math.round(v)).toLocaleString()}</span>`;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+
+function calc(){
+  const active=S.trucks.filter(t=>t.status!=='CHARGED OFF');
+  const kept=S.trucks.filter(t=>t.include);
+  const truckO=active.reduce((a,t)=>a+t.pmt,0);
+  const eP=t=>t.fixed?t.pmt:pmt(t.mv,S.rate,S.term);
+  const truckE=kept.reduce((a,t)=>a+eP(t),0);
+  const expO=S.items.reduce((a,it)=>a+val(it,'o'),0)+truckO;
+  const expE=S.items.reduce((a,it)=>a+val(it,'e'),0)+truckE;
+  return {active,kept,truckO,truckE,expO,expE,
+    netO:S.revenueOrig-expO,netE:S.revenueEst-expE,
+    secured:kept.reduce((a,t)=>a+t.mv,0),
+    defic:kept.reduce((a,t)=>a+Math.max(0,t.payoff-t.mv),0)+S.trucks.filter(t=>!t.include).reduce((a,t)=>a+t.payoff,0),
+    repair:kept.reduce((a,t)=>a+(t.running?0:t.repair),0),eP};
+}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));
+  document.getElementById('savestate').textContent='Saved '+new Date().toLocaleTimeString();}catch(e){
+  document.getElementById('savestate').textContent='Autosave unavailable — use save code';}}
+
+// --- global mutators (called from inline handlers) ---
+window.setTerm=m=>{S.term=m;render()};
+window.uItem=(id,k,v)=>{const it=S.items.find(x=>x.id===id);it[k]=(k==='name')?v:f(v);render()};
+window.mItem=id=>{const it=S.items.find(x=>x.id===id);it.mode=it.mode==='pct'?'usd':'pct';render()};
+window.dItem=id=>{S.items=S.items.filter(x=>x.id!==id);render()};
+window.aItem=()=>{S.items.push({id:'x'+Date.now(),name:'New expense',mode:'usd',orig:0,est:0});render()};
+window.uTruck=(id,k,v)=>{const t=S.trucks.find(x=>x.id===id);t[k]=(k==='include')?v:f(v);render()};
+window.doReset=()=>{if(confirm('Reset to the starting numbers? Your edits will be erased.')){S=defaults();render()}};
+window.exportCode=()=>{const code=JSON.stringify(S);const ta=document.getElementById('iotext');
+  ta.value=code;ta.select();
+  const done=()=>{document.getElementById('ioflash').textContent='Copied — paste this to Claude to preserve your edits';
+    setTimeout(()=>document.getElementById('ioflash').textContent='',4000)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done,done)}
+  else{try{document.execCommand('copy')}catch(e){}done()}};
+window.importCode=()=>{const ta=document.getElementById('iotext');
+  try{const obj=JSON.parse(ta.value);if(!obj.items||!obj.trucks)throw 0;
+    S=migrate({...defaults(),...obj});render();
+    document.getElementById('ioflash').textContent='Loaded';}
+  catch(e){document.getElementById('ioflash').textContent='Invalid save code — paste the full code and try again';}
+  setTimeout(()=>document.getElementById('ioflash').textContent='',4000)};
+
+function render(){
+  const c=calc();
+  document.getElementById('subline').textContent=
+    `Original (current actuals) vs. Estimated (post-negotiation) · plan term ${S.term} months`;
+  document.getElementById('rate').value=S.rate;
+  document.getElementById('revO').value=S.revenueOrig;
+  document.getElementById('revE').value=S.revenueEst;
+  document.querySelectorAll('.termbtn').forEach(b=>b.classList.toggle('on',+b.dataset.t===S.term));
+  document.getElementById('tabB').classList.toggle('on',TAB==='budget');
+  document.getElementById('tabF').classList.toggle('on',TAB==='fleet');
+  document.getElementById('tabF').textContent=`Fleet & cram-down (${S.trucks.length} units)`;
+
+  document.getElementById('cards').innerHTML=[
+    ['Net / month — Original',c.netO],['Net / month — Estimated',c.netE],
+    ['Truck debt service saved / mo',c.truckO-c.truckE],[`Net over ${S.term}-mo plan (Est.)`,c.netE*S.term]
+  ].map(([l,v],i)=>`<div class="card"><div class="lbl">${l}</div>
+    <div class="big ${i===2?'pos':(v>=0?'pos':'neg')}">${fmt(v)}</div></div>`).join('');
+
+  document.getElementById('panel').innerHTML = TAB==='budget'?budgetTable(c):fleetTable(c);
+  save();
+}
+
+function budgetTable(c){
+  let rows=`<tr class="rev"><td>Revenue</td><td class="small">$</td>
+    <td>${fmt(S.revenueOrig)}</td><td>${fmt(S.revenueOrig)}</td>
+    <td>${fmt(S.revenueEst)}</td><td>${fmt(S.revenueEst)}</td>
+    <td>${delta(S.revenueEst-S.revenueOrig)}</td><td></td></tr>`;
+  for(const it of S.items){
+    const p=it.mode==='pct';
+    rows+=`<tr>
+      <td><input type="text" class="name" value="${esc(it.name)}" onchange="uItem('${it.id}','name',this.value)"></td>
+      <td style="text-align:center"><button class="mode" onclick="mItem('${it.id}')" title="Toggle flat $ / % of revenue">${p?'% of rev':'$ flat'}</button></td>
+      <td><input class="num sm" value="${it.orig}" onchange="uItem('${it.id}','orig',this.value)">${p?' <span class="small">%</span>':''}</td>
+      <td>${fmt(val(it,'o'))}</td>
+      <td><input class="num sm" value="${it.est}" onchange="uItem('${it.id}','est',this.value)">${p?' <span class="small">%</span>':''}</td>
+      <td>${fmt(val(it,'e'))}</td>
+      <td>${delta(val(it,'e')-val(it,'o'))}</td>
+      <td style="text-align:center"><button class="del" onclick="dItem('${it.id}')" title="Remove line">✕</button></td></tr>`;
+  }
+  rows+=`<tr class="auto"><td colspan="8"><b>Truck &amp; vehicle payments</b> <span class="small">— largest now-vs-future swing. Estimated = market value amortized ${S.term} mo @ ${S.rate}% per retained unit. Edit values / retain-surrender on the Fleet tab.</span></td></tr>`;
+  for(const t of S.trucks){
+    const o=t.status==='CHARGED OFF'?0:t.pmt;
+    const e=t.include?c.eP(t):0;
+    rows+=`<tr class="${t.include||o?'':'off'}">
+      <td style="padding-left:34px">#${esc(t.unit)} — ${esc(t.desc)} <span class="small">· ${esc(t.lender)}${t.status==='CHARGED OFF'?' · charged off':''}${t.fixed?' · fixed pmt':''}</span></td>
+      <td class="small" style="text-align:center">auto</td>
+      <td class="small">${o?'':'—'}</td><td>${o?fmt(o):'<span class="small">$0</span>'}</td>
+      <td class="small">${t.include?'':'—'}</td><td>${t.include?fmt(e):'<span class="small">surrender</span>'}</td>
+      <td>${delta(e-o)}</td><td></td></tr>`;
+  }
+  rows+=`<tr class="auto" style="font-weight:700"><td style="padding-left:34px">Subtotal — vehicle payments</td>
+    <td></td><td></td><td>${fmt(c.truckO)}</td><td></td><td>${fmt(c.truckE)}</td>
+    <td>${delta(c.truckE-c.truckO)}</td><td></td></tr>`;
+  rows+=`<tr class="tot"><td>Total expenses</td><td></td><td></td><td>${fmt(c.expO)}</td>
+    <td></td><td>${fmt(c.expE)}</td><td>${delta(c.expE-c.expO)}</td><td></td></tr>`;
+  rows+=`<tr><td style="font-weight:700">Net operating income</td><td></td><td></td>
+    <td class="${c.netO>=0?'pos':'neg'}" style="font-weight:700">${fmt(c.netO)}</td><td></td>
+    <td class="${c.netE>=0?'pos':'neg'}" style="font-weight:700">${fmt(c.netE)}</td>
+    <td>${delta(c.netE-c.netO)}</td><td></td></tr>`;
+  rows+=`<tr><td class="small">Projected net over plan term (${S.term} months)</td><td></td><td></td>
+    <td>${fmt(c.netO*S.term)}</td><td></td><td>${fmt(c.netE*S.term)}</td><td></td><td></td></tr>`;
+  return `<table><thead><tr><th>Line item</th><th>Basis</th><th>Original input</th><th>Original $/mo</th>
+    <th>Estimated input</th><th>Estimated $/mo</th><th>Δ / mo</th><th></th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    <button class="addbtn" onclick="aItem()">+ Add expense line</button>`;
+}
+
+function fleetTable(c){
+  let rows='';
+  for(const t of S.trucks){
+    const est=t.include?(t.fixed?t.pmt:pmt(t.mv,S.rate,S.term)):0;
+    rows+=`<tr class="${t.include?'':'off'}">
+      <td><input type="checkbox" ${t.include?'checked':''} onchange="uTruck('${t.id}','include',this.checked)" title="Checked = retain & cram down. Unchecked = surrender."></td>
+      <td style="text-align:left"><b>#${esc(t.unit)}</b><div class="small">${esc(t.desc)}${t.running?'':' · down'}</div></td>
+      <td style="text-align:left">${esc(t.lender)}<div class="small ${t.status==='CHARGED OFF'?'neg':''}">${esc(t.status)}</div></td>
+      <td><input class="num sm" value="${t.payoff}" onchange="uTruck('${t.id}','payoff',this.value)"></td>
+      <td><input class="num sm" value="${t.mv}" onchange="uTruck('${t.id}','mv',this.value)"></td>
+      <td class="amb">${fmt(Math.max(0,t.payoff-t.mv))}</td>
+      <td><input class="num sm" value="${t.pmt}" onchange="uTruck('${t.id}','pmt',this.value)"></td>
+      <td style="font-weight:700">${t.include?fmt(est):'<span class="small">surrender</span>'}</td>
+      <td><input class="num sm" value="${t.repair}" onchange="uTruck('${t.id}','repair',this.value)"></td></tr>`;
+  }
+  rows+=`<tr class="tot"><td colspan="3">Totals — ${c.kept.length} retained / ${S.trucks.length-c.kept.length} surrendered or excluded</td>
+    <td>${fmt(S.trucks.reduce((a,t)=>a+t.payoff,0))}</td><td>${fmt(c.secured)}</td>
+    <td class="amb">${fmt(c.defic)}</td><td>${fmt(c.truckO)}</td><td>${fmt(c.truckE)}</td><td>${fmt(c.repair)}</td></tr>`;
+  return `<table><thead><tr><th>Retain</th><th style="text-align:left">Unit</th><th style="text-align:left">Lender / status</th>
+    <th>Payoff</th><th>Market value</th><th>Unsecured portion</th><th>Current pmt</th><th>Est. plan pmt</th><th>Repair to run</th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    <div class="small" style="padding:12px 16px;max-width:820px">
+      <b>How to read this:</b> each retained truck's estimated plan payment amortizes the <i>market value</i> (secured claim) over the selected term at the cram-down rate; payoff above market value flows to the unsecured pool (${fmt(c.defic)} as configured). Uncheck a unit to model surrender. "213B*" is the second truck labeled 213 in your register (Santander F450) — renumber when assigned. #224 (USAA personal) and the two Ford charged-offs are excluded by default. One-time repair cost to restart retained down units: <b>${fmt(c.repair)}</b>.
+    </div>`;
+}
+render();
+</script>
+</body>
+</html>
