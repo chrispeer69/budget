@@ -1,0 +1,13 @@
+{
+  "name": "roadside-budget",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Roadside Towing Ch.11 Subchapter V operating budget tool",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
